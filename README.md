@@ -20,13 +20,15 @@ You don't need to add a website or domain to use these projects.
 
 ### 2. Create an AI Gateway API token
 
-1. In the dashboard, open your account settings (**Manage account**). Under the **Account settings** heading, select **Account API tokens**.
+1. In the dashboard, open your account settings (**Manage account**). Under the **Account settings** heading in the sidebar, select **Account API tokens**.
 2. Select **+ Create token**.
-3. Give the token a name, for example `h3-lofi-loop`.
-4. Add an **Account policy** that includes your account, with the **AI Gateway** permissions **Read**, **Run** and **Write**.
-5. Create the token, then copy it and save it somewhere safe. Cloudflare shows it only once.
+3. Under **Token name**, enter a name, for example `h3-lofi-loop`.
+4. Under **Permission policies**, select **Start from scratch**.
+5. In **Edit policy**, keep **Entire Account** selected and search for `ai gateway`. Under **AI & Machine Learning**, tick **Read**, **Run** and **Edit** on the **AI Gateway** row.
+6. Optional: set a **Token expiration** or **Client IP address filtering**.
+7. Select **Review token**, then create the token. Copy it and save it somewhere safe. Cloudflare shows it only once.
 
-The token appears in the **Account API tokens** list with permissions such as "AI Gateway Run, AI Gateway Write". Its value starts with `cfat`.
+The token then appears in the **Account API tokens** list with permissions such as "AI Gateway Run, AI Gateway Write" (the list calls the Edit permission "Write"). Its value starts with `cfat`.
 
 ### 3. Copy your account ID
 
