@@ -20,13 +20,13 @@ You don't need to add a website or domain to use these projects.
 
 ### 2. Create an AI Gateway API token
 
-1. Open [My Profile → API Tokens](https://dash.cloudflare.com/profile/api-tokens) and select **Create Token**.
-2. Next to **Create Custom Token**, select **Get started**.
-3. Give the token a name, for example `ai-gateway-loop`.
-4. Under **Permissions**, add three rows for **Account** → **AI Gateway**: **Read**, **Run** and **Edit**.
-5. Under **Account Resources**, include your account.
-6. Select **Continue to summary**, then **Create Token**.
-7. Copy the token and save it somewhere safe. Cloudflare shows it only once.
+1. In the dashboard, open your account settings (**Manage account**). Under the **Account settings** heading, select **Account API tokens**.
+2. Select **+ Create token**.
+3. Give the token a name, for example `h3-lofi-loop`.
+4. Add an **Account policy** that includes your account, with the **AI Gateway** permissions **Read**, **Run** and **Write**.
+5. Create the token, then copy it and save it somewhere safe. Cloudflare shows it only once.
+
+The token appears in the **Account API tokens** list with permissions such as "AI Gateway Run, AI Gateway Write". Its value starts with `cfat`.
 
 ### 3. Copy your account ID
 
@@ -51,8 +51,8 @@ CLOUDFLARE_API_TOKEN=your-api-token
 
 - Never commit `.env`. It's already listed in `.gitignore`.
 - Don't paste the token into code, screenshots, or videos.
-- If a token leaks, delete it under **My Profile** → **API Tokens** and create a new one.
+- If a token leaks, delete it under **Account settings** → **Account API tokens** and create a new one.
 
 Model usage is billed to your Cloudflare account. The projects send requests through AI Gateway's `default` gateway, which Cloudflare sets up for you on the first request, so there's nothing else to configure. You can view its logs and set spend limits under **AI** → **AI Gateway**.
 
-Cloudflare docs: [AI Gateway](https://developers.cloudflare.com/ai-gateway/) · [AI Gateway authentication](https://developers.cloudflare.com/ai-gateway/configuration/authentication/) · [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) · [Find your account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/)
+Cloudflare docs: [AI Gateway](https://developers.cloudflare.com/ai-gateway/) · [AI Gateway authentication](https://developers.cloudflare.com/ai-gateway/configuration/authentication/) · [Account API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) · [Find your account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/)
