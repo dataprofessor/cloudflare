@@ -8,7 +8,7 @@ Code from Data Professor videos built on Cloudflare.
 
 ## Getting started: Cloudflare account and API token
 
-The projects call models through the Cloudflare REST API, so you need two values: your **account ID** and an **API token** with Workers AI access.
+The projects call models through Cloudflare AI Gateway, so you need two values: your **account ID** and an **API token** with AI Gateway permissions.
 
 ### 1. Sign up for Cloudflare
 
@@ -18,19 +18,19 @@ The projects call models through the Cloudflare REST API, so you need two values
 
 You don't need to add a website or domain to use these projects.
 
-### 2. Create a Workers AI API token
+### 2. Create an AI Gateway API token
 
-1. In the dashboard sidebar, go to **AI** → **Workers AI**.
-2. Select **Use REST API**.
-3. Select **Create a Workers AI API Token**. The form comes pre-filled with the Workers AI permissions the projects need.
-4. Review it and select **Create API Token**.
-5. Select **Copy API Token** and save it somewhere safe. Cloudflare shows the token only once.
-
-Prefer to build the token yourself? Go to **My Profile** → **API Tokens** → **Create Token**, and give it the **Workers AI: Read** and **Workers AI: Edit** permissions.
+1. Open [My Profile → API Tokens](https://dash.cloudflare.com/profile/api-tokens) and select **Create Token**.
+2. Next to **Create Custom Token**, select **Get started**.
+3. Give the token a name, for example `ai-gateway-loop`.
+4. Under **Permissions**, add three rows for **Account** → **AI Gateway**: **Read**, **Run** and **Edit**.
+5. Under **Account Resources**, include your account.
+6. Select **Continue to summary**, then **Create Token**.
+7. Copy the token and save it somewhere safe. Cloudflare shows it only once.
 
 ### 3. Copy your account ID
 
-On the same **Use REST API** page, under **Get Account ID**, copy the value for **Account ID**.
+In the dashboard, press `Cmd + K` (Mac) or `Ctrl + K` (Windows/Linux), search for **Copy account ID**, and select it. You can also find it under **Workers & Pages** → **Account Details**.
 
 ### 4. Put both values in `.env`
 
@@ -55,4 +55,4 @@ CLOUDFLARE_API_TOKEN=your-api-token
 
 Model usage is billed to your Cloudflare account. The projects send requests through AI Gateway's `default` gateway, which Cloudflare sets up for you on the first request, so there's nothing else to configure. You can view its logs and set spend limits under **AI** → **AI Gateway**.
 
-Cloudflare docs: [Workers AI REST API](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) · [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) · [AI Gateway](https://developers.cloudflare.com/ai-gateway/)
+Cloudflare docs: [AI Gateway](https://developers.cloudflare.com/ai-gateway/) · [AI Gateway authentication](https://developers.cloudflare.com/ai-gateway/configuration/authentication/) · [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) · [Find your account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/)
