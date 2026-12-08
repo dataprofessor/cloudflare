@@ -25,7 +25,7 @@ The request goes through Cloudflare AI Gateway, so you don't need a separate Min
    pip install -r requirements.txt
    ```
 
-2. Create a Cloudflare API token with **Workers AI** access (Dashboard → My Profile → API Tokens → Create token).
+2. Get your Cloudflare account ID and an API token with **Workers AI** access. The [step-by-step guide](../README.md#getting-started-cloudflare-account-and-api-token) in the main README covers sign-up, the token and the account ID.
 
 3. Copy `.env.example` to `.env` and fill in your account ID and token:
 
