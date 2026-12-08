@@ -20,19 +20,19 @@ You don't need to add a website or domain to use these projects.
 
 ### 2. Create an AI Gateway API token
 
-1. In the dashboard, open your account settings (**Manage account**). Under the **Account settings** heading in the sidebar, select **Account API tokens**.
+1. In the dashboard sidebar, under the **Manage account** heading, select **Settings**. In the list that opens, under **Account settings**, select **Account API tokens**.
 2. Select **+ Create token**.
 3. Under **Token name**, enter a name, for example `h3-lofi-loop`.
 4. Under **Permission policies**, select **Start from scratch**.
 5. In **Edit policy**, keep **Entire Account** selected and search for `ai gateway`. Under **AI & Machine Learning**, tick **Read**, **Run** and **Edit** on the **AI Gateway** row.
 6. Optional: set a **Token expiration** or **Client IP address filtering**.
-7. Select **Review token**, then create the token. Copy it and save it somewhere safe. Cloudflare shows it only once.
+7. Select **Review token**, check the summary, then select **Create token**. Copy it and save it somewhere safe. Cloudflare shows it only once.
 
 The token then appears in the **Account API tokens** list with permissions such as "AI Gateway Run, AI Gateway Write" (the list calls the Edit permission "Write"). Its value starts with `cfat`.
 
 ### 3. Copy your account ID
 
-In the dashboard, press `Cmd + K` (Mac) or `Ctrl + K` (Windows/Linux), search for **Copy account ID**, and select it. You can also find it under **Workers & Pages** → **Account Details**.
+In the dashboard, press `Cmd + K` (Mac) or `Ctrl + K` (Windows/Linux), search for **Copy account ID**, and select it. You can also find it under **Workers & Pages**, in the **Account details** panel.
 
 ### 4. Put both values in `.env`
 
@@ -53,7 +53,7 @@ CLOUDFLARE_API_TOKEN=your-api-token
 
 - Never commit `.env`. It's already listed in `.gitignore`.
 - Don't paste the token into code, screenshots, or videos.
-- If a token leaks, delete it under **Account settings** → **Account API tokens** and create a new one.
+- If a token leaks, delete it under **Manage account** → **Settings** → **Account API tokens** and create a new one.
 
 Model usage is billed to your Cloudflare account. The projects send requests through AI Gateway's `default` gateway, which Cloudflare sets up for you on the first request, so there's nothing else to configure. You can view its logs and set spend limits under **AI** → **AI Gateway**.
 
