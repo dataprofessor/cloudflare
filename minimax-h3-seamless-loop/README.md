@@ -4,6 +4,8 @@ Turn one image into a video that loops forever. This script sends the same pictu
 
 ![The lofi scene used as the first and last frame](start.jpg)
 
+**Output:** [`example_loop.mp4`](example_loop.mp4), the 15-second loop this script generated from `start.jpg`. Play it on repeat: the last frame flows straight back into the first.
+
 ## How it works
 
 MiniMax H3 Lite takes a first frame and a last frame, then fills in the motion between them. Normally those are two different images. Give it the **same image twice**, and the model has to bring every moving part back to its starting pose. That's a seamless loop.
@@ -55,5 +57,6 @@ The script prints the JSON response (`"status": "succeeded"` with a link to the 
 
 - `h3_frames.py`: the script
 - `start.jpg`: the lofi scene used as the first and last frame
+- `example_loop.mp4`: an example output, the loop generated from `start.jpg`
 - `requirements.txt`: Python dependencies
 - `.env.example`: template for your credentials
