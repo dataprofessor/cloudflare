@@ -4,9 +4,9 @@ from dotenv import load_dotenv
 load_dotenv()
 ACCOUNT = os.environ["CLOUDFLARE_ACCOUNT_ID"]
 TOKEN = os.environ["CLOUDFLARE_API_TOKEN"]
-
+os.chdir(os.path.dirname(os.path.abspath(__file__)))  # find start.jpg wherever you run it from
 def data_uri(path):
-    """Embed a local image (e.g. start.png) as a base64 data URI."""
+    """Embed a local image (e.g. start.jpg) as a base64 data URI."""
     mime = mimetypes.guess_type(path)[0] or "image/png"
     with open(path, "rb") as f:
         return f"data:{mime};base64," + base64.b64encode(f.read()).decode()
@@ -21,7 +21,7 @@ START = data_uri("start.jpg")  # first frame
 END = START                    # same frame as first and last = seamless loop
 
 
-# --- On-screen code card starts here ---
+# Call MiniMax H3 Lite through Cloudflare AI Gateway
 resp = requests.post(
     f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/ai/run",
     headers={
@@ -50,7 +50,7 @@ resp = requests.post(
         },
     },
 )
-# --- On-screen code card ends here ---
+if not resp.ok: raise SystemExit(f"Request failed ({resp.status_code}): {resp.text}")
 print(json.dumps(resp.json(), indent=2))
 
 # Download the generated video
