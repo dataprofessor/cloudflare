@@ -4,7 +4,7 @@ Code from Data Professor videos built on Cloudflare.
 
 | Project | What it does |
 | --- | --- |
-| [minimax-h3-seamless-loop](minimax-h3-seamless-loop/) | Turn one image into a seamless lofi loop video with MiniMax H3 Lite on Cloudflare AI Gateway |
+| [minimax-h3-image-to-video](minimax-h3-image-to-video/) | Turn one image into a seamless lofi loop, or two images into a transition, with MiniMax H3 Lite on Cloudflare AI Gateway |
 
 ## Getting started: Cloudflare account and API token
 
@@ -36,7 +36,7 @@ In the dashboard, press `Cmd + K` (Mac) or `Ctrl + K` (Windows/Linux), search fo
 
 ### 4. Put both values in `.env`
 
-In the project folder (for example `minimax-h3-seamless-loop/`):
+In the project folder (for example `minimax-h3-image-to-video/`):
 
 ```bash
 cp .env.example .env

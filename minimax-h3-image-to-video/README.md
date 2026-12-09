@@ -1,6 +1,6 @@
-# Seamless lofi loops with MiniMax H3 Lite on Cloudflare AI Gateway
+# Image to video with MiniMax H3 Lite on Cloudflare AI Gateway
 
-Turn one image into a video that loops forever. This script sends the same picture to MiniMax H3 Lite as both the first frame and the last frame, so the clip ends exactly where it started.
+Turn one image into a video that loops forever. `loop.py` sends the same picture to MiniMax H3 Lite as both the first frame and the last frame, so the clip ends exactly where it started. Alternatively, `transition.py` uses two different pictures, so the clip moves from one to the other.
 
 ![The lofi scene used as the first and last frame](start.jpg)
 
@@ -38,10 +38,20 @@ The request goes through Cloudflare AI Gateway, so you don't need a separate Min
 ## Run
 
 ```bash
-python h3_frames.py
+python loop.py
 ```
 
 The script prints the JSON response (`"status": "succeeded"` with a link to the video) and saves the clip as `loop_<task_id>.mp4`. Generation takes about a minute.
+
+### Alternatively: a transition between two images
+
+`transition.py` is the same request with a different last frame: it starts on `start.jpg` and ends on `end.jpg`, so the clip moves from one scene to the other instead of looping.
+
+```bash
+python transition.py
+```
+
+It saves the clip as `transition_<task_id>.mp4`. Each run uses paid credits, like the loop.
 
 ## Make it your own
 
@@ -55,8 +65,10 @@ The script prints the JSON response (`"status": "succeeded"` with a link to the 
 
 ## Files
 
-- `h3_frames.py`: the script
-- `start.jpg`: the lofi scene used as the first and last frame
+- `loop.py`: the loop script (`start.jpg` as both the first and the last frame)
+- `transition.py`: the transition script (`start.jpg` as the first frame, `end.jpg` as the last)
+- `start.jpg`: the lofi scene used as the first frame
+- `end.jpg`: the same scene with the character stretching, used as the last frame in `transition.py`
 - `example_loop.mp4`: an example output, the loop generated from `start.jpg`
 - `requirements.txt`: Python dependencies
 - `.env.example`: template for your credentials

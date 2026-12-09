@@ -1,4 +1,5 @@
 .env
 loop_*.mp4
+transition_*.mp4
 __pycache__/
 .DS_Store
