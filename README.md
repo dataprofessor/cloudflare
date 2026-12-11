@@ -6,6 +6,14 @@ Code from Data Professor videos built on Cloudflare.
 | --- | --- |
 | [minimax-h3-image-to-video](minimax-h3-image-to-video/) | Turn one image into a seamless lofi loop, or two images into a transition, with MiniMax H3 Lite on Cloudflare AI Gateway |
 
+## Generated examples
+
+| One-image loop | Two-image transition |
+| :---: | :---: |
+| ![Animated loop using the same first and last frame](minimax-h3-image-to-video/example_loop.gif) | ![Animated transition from the typing frame to the stretching frame](minimax-h3-image-to-video/example_transition.gif) |
+| Same image for both frames | Different first and last images |
+| [MP4](minimax-h3-image-to-video/example_loop.mp4) · [`loop.py`](minimax-h3-image-to-video/loop.py) | [MP4](minimax-h3-image-to-video/example_transition.mp4) · [`transition.py`](minimax-h3-image-to-video/transition.py) |
+
 ## Getting started: Cloudflare account and API token
 
 The projects call models through Cloudflare AI Gateway, so you need two values: your **account ID** and an **API token** with AI Gateway permissions.
